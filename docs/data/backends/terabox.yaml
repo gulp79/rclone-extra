@@ -1,0 +1,24 @@
+backend: terabox
+name: Terabox
+tier: Tier 4
+maintainers: External
+features_score: 0
+integration_tests: N/A
+data_integrity: None
+performance: High
+adoption: Some use
+docs: Full
+security: High
+virtual: false
+remote: 'TestTerabox:'
+features:
+- About
+- CanHaveEmptyDirectories
+- CleanUp
+- Copy
+- DirMove
+- Move
+- Purge
+- PutUnchecked
+hashes: []
+precision: 3153600000000000000

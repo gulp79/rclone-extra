@@ -8,6 +8,10 @@ protected_files:
   - fs/rc/rcserver/rcserver.go
   - fs/registry.go
   - lib/pool/reader_writer.go
+  - docs/data/backends/alist.yaml
+  - docs/data/backends/alldebrid.yaml
+  - docs/data/backends/teldrive.yaml
+  - docs/data/backends/terabox.yaml
 
 protected_directories:
   - backend/teldrive

@@ -1,0 +1,20 @@
+backend: alist
+name: AList
+tier: Tier 4
+maintainers: External
+features_score: 0
+integration_tests: N/A
+data_integrity: Hash
+performance: High
+adoption: Some use
+docs: Full
+security: High
+virtual: false
+remote: 'TestAlist:'
+features:
+- CanHaveEmptyDirectories
+hashes:
+- md5
+- sha1
+- sha256
+precision: 1000000000

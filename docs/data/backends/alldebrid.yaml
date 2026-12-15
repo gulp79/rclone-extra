@@ -1,0 +1,20 @@
+backend: alldebrid
+name: AllDebrid
+tier: Tier 4
+maintainers: External
+features_score: 0
+integration_tests: N/A
+data_integrity: None
+performance: High
+adoption: Some use
+docs: Full
+security: High
+virtual: false
+remote: 'TestAllDebrid:'
+features:
+- CanHaveEmptyDirectories
+- CaseInsensitive
+- Purge
+- PutUnchecked
+hashes: []
+precision: 3153600000000000000
