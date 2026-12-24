@@ -2,6 +2,7 @@ protected_files:
   - .github/workflows/build.yml
   - backend/local/local.go
   - backend/all/all.go
+  - backend/union/union.go
   - fs/override.go
   - fs/types.go
   - fs/operations/reopen.go

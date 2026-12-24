@@ -928,33 +928,46 @@ func NewFs(ctx context.Context, name, root string, m configmap.Mapper) (fs.Fs, e
 	})
 	var usedUpstreams []*upstream.Fs
 	var fserr error
-	for i, err := range errs {
+	for _, err := range errs {
 		if err != nil && err != fs.ErrorIsFile {
 			return nil, err
 		}
-		// Only the upstreams returns ErrorIsFile would be used if any
 		if err == fs.ErrorIsFile {
-			usedUpstreams = append(usedUpstreams, upstreams[i])
 			fserr = fs.ErrorIsFile
 		}
 	}
-	if fserr == nil {
-		usedUpstreams = upstreams
-	}
 
 	f := &Fs{
-		name:      name,
-		root:      root,
-		opt:       *opt,
-		upstreams: usedUpstreams,
+		name: name,
+		root: root,
+		opt:  *opt,
 	}
-	// Correct root if definitely pointing to a file
+	// Correct root if definitely pointing to a file, and reopen non-file upstreams at parent
 	if fserr == fs.ErrorIsFile {
 		f.root = path.Dir(f.root)
 		if f.root == "." || f.root == "/" {
 			f.root = ""
 		}
+		reopenErrs := Errors(make([]error, len(opt.Upstreams)))
+		multithread(len(opt.Upstreams), func(i int) {
+			if errs[i] == fs.ErrorIsFile {
+				upstreams[i].RootPath = f.root
+				return
+			}
+			upstreams[i], reopenErrs[i] = upstream.New(ctx, opt.Upstreams[i], f.root, opt)
+		})
+		for i, err := range reopenErrs {
+			if err != nil && err != fs.ErrorIsFile {
+				return nil, err
+			}
+			if err == nil {
+				usedUpstreams = append(usedUpstreams, upstreams[i])
+			}
+		}
+	} else {
+		usedUpstreams = upstreams
 	}
+	f.upstreams = usedUpstreams
 	err = upstream.Prepare(f.upstreams)
 	if err != nil {
 		return nil, err
